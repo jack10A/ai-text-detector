@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Text Detector</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <span class="logo">AI Text Detector</span>
+        <div class="topbar-right">
+          <input
+            id="api-url"
+            type="text"
+            aria-label="API URL"
+            value="http://127.0.0.1:8001"
+          />
+          <button id="health-btn" type="button">Ping API</button>
+          <span id="health-dot" class="dot dot--idle" title="Server status"></span>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel panel--left">
+          <div class="panel-header">
+            <p class="panel-title">Input Text</p>
+            <span id="char-count" class="char-count">0 chars</span>
+          </div>
+
+          <textarea
+            id="text-input"
+            placeholder="Paste any essay, paragraph, or article here...&#10;&#10;Tip: Ctrl + Enter to analyze"
+          ></textarea>
+
+          <button id="predict-btn" class="btn-analyze" type="button">
+            <span id="btn-text">Analyze Text</span>
+          </button>
+        </section>
+
+        <section class="panel panel--right" aria-live="polite">
+          <div id="placeholder" class="placeholder">
+            <div class="placeholder-icon">AI</div>
+            <p class="placeholder-title">No analysis yet</p>
+            <p class="placeholder-sub">
+              Enter text on the left and click <strong>Analyze Text</strong>
+            </p>
+          </div>
+
+          <div id="result-section" class="result hidden">
+            <div id="result-badge" class="result-badge"></div>
+            <div id="result-pct" class="result-pct"></div>
+            <p id="result-caption" class="result-caption"></p>
+          </div>
+        </section>
+      </main>
+
+      <div id="error-bar" class="error-bar hidden"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
