@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AI Text Detector</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b6af0'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='14' font-weight='bold' fill='white' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -40,6 +41,12 @@
             placeholder="Paste any essay, paragraph, or article here...&#10;&#10;Tip: Ctrl + Enter to analyze"
           ></textarea>
 
+          <div class="samples">
+            <span class="samples-label">Try a sample:</span>
+            <button class="sample-btn" type="button" data-sample="human">Human-written</button>
+            <button class="sample-btn" type="button" data-sample="ai">AI-generated</button>
+          </div>
+
           <button id="predict-btn" class="btn-analyze" type="button">
             <span id="btn-text">Analyze Text</span>
           </button>
@@ -61,6 +68,11 @@
           </div>
         </section>
       </main>
+
+      <footer class="statusbar">
+        <span>TF-IDF + Logistic Regression trained on the AI vs Human text dataset</span>
+        <span>Test accuracy 99.89%</span>
+      </footer>
 
       <div id="error-bar" class="error-bar hidden"></div>
     </div>
