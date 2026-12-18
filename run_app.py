@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 import time
@@ -10,14 +11,14 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 BACKEND_DIR = PROJECT_ROOT / "backend"
-HOST = "127.0.0.1"
-PORT = 8001
+HOST = os.environ.get("APP_HOST", "127.0.0.1")
+PORT = int(os.environ.get("PORT", "8001"))
 BASE_URL = f"http://{HOST}:{PORT}"
-UI_URL = f"{BASE_URL}/frontend/index.html"
+UI_URL = f"{BASE_URL}/"
 
 
 def wait_for_server() -> bool:
-    for _ in range(40):
+    for _ in range(60):
         try:
             with urllib.request.urlopen(f"{BASE_URL}/health", timeout=1) as response:
                 if response.status == 200:
@@ -25,6 +26,15 @@ def wait_for_server() -> bool:
         except Exception:
             time.sleep(0.5)
     return False
+
+
+def open_browser(url: str) -> None:
+    if os.environ.get("NO_BROWSER") or not (sys.stdin and sys.stdin.isatty()):
+        return
+    try:
+        webbrowser.open(url)
+    except Exception:
+        pass
 
 
 def main() -> int:
@@ -47,8 +57,9 @@ def main() -> int:
     )
 
     if wait_for_server():
-        print(f"Opening {UI_URL}")
-        webbrowser.open(UI_URL)
+        print(f"AI Text Detector is running at {UI_URL}")
+        print(f"API docs: {BASE_URL}/docs")
+        open_browser(UI_URL)
         print("Press Ctrl+C to stop the server.")
     else:
         print("Server did not become ready in time.")
