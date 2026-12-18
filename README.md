@@ -3,6 +3,8 @@
 Classifies a piece of text as **human-written** or **AI-generated** with a TF-IDF + Logistic Regression
 pipeline, and serves it through a FastAPI backend and a small web UI.
 
+**Live demo: <https://ai-text-detector-nlp.streamlit.app/>** (no install needed)
+
 Trained on the [AI vs Human text dataset](https://www.kaggle.com/datasets/shanegerami/ai-vs-human-text):
 **99.89% test accuracy** on a held-out set of 97,447 texts.
 
@@ -88,8 +90,10 @@ curl -X POST http://127.0.0.1:8001/predict \
 
 ## Hosted demo
 
-`streamlit_app.py` exposes the same model as a Streamlit app for a link you can share without
-running anything locally:
+The deployed version runs `streamlit_app.py` on Streamlit Community Cloud:
+<https://ai-text-detector-nlp.streamlit.app/>
+
+To run that same app locally:
 
 ```bash
 streamlit run streamlit_app.py
