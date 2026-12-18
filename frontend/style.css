@@ -374,3 +374,54 @@ textarea::placeholder {
     min-height: 260px;
   }
 }
+
+.samples {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.samples-label {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.sample-btn {
+  background: var(--accent-soft);
+  border: 1px solid rgba(91, 106, 240, 0.25);
+  border-radius: 999px;
+  color: var(--accent-dark);
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  transition: background 0.18s, border-color 0.18s;
+}
+
+.sample-btn:hover {
+  background: #e3e7fd;
+  border-color: var(--accent);
+}
+
+.statusbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.72rem;
+  padding: 8px 24px;
+}
+
+@media (max-width: 780px) {
+  .statusbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 8px 14px;
+  }
+}
