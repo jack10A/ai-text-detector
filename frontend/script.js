@@ -11,6 +11,19 @@ const resultBadge = document.querySelector("#result-badge");
 const resultPct = document.querySelector("#result-pct");
 const resultCaption = document.querySelector("#result-caption");
 const errorBar = document.querySelector("#error-bar");
+const sampleButtons = document.querySelectorAll("[data-sample]");
+
+const SAMPLES = {
+  human: `i think that schools should start later in the morning because students are always tired and cant focus in the first class. when i wake up at 6 am to go to school i feel sleepy all day and i dont understand anything the teacher says. if school started at 9 we would all be more awake and our grades would be better. also teachers would be less stressed because they wouldnt have to rush in the morning either.`,
+  ai: `In today's rapidly evolving educational landscape, the question of school start times has emerged as a pivotal consideration for administrators and policymakers alike. Research consistently demonstrates that adolescent circadian rhythms are biologically shifted toward later sleep onset, a finding that underscores the importance of aligning institutional schedules with developmental science. Consequently, delaying the start of the school day represents a transformative, evidence-based intervention that fosters improved academic outcomes, enhanced student well-being, and a more holistic approach to learning.`,
+};
+
+function defaultApiUrl() {
+  if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+    return window.location.origin;
+  }
+  return "http://127.0.0.1:8001";
+}
 
 function getApiUrl() {
   return apiUrlInput.value.trim().replace(/\/$/, "");
@@ -53,7 +66,7 @@ async function checkHealth() {
     }
   } catch {
     setDot("error");
-    showError("Could not reach the server. Is uvicorn running?");
+    showError("Could not reach the server. Is the backend running?");
   }
 }
 
@@ -104,7 +117,12 @@ function showResult(data) {
   const label = data.prediction || data.label;
   const confidence = Number(data.confidence);
   const isAI = label === "AI-generated";
-  const aiPercent = isAI ? confidence * 100 : (1 - confidence) * 100;
+  const aiPercent =
+    typeof data.ai_probability === "number"
+      ? data.ai_probability * 100
+      : isAI
+        ? confidence * 100
+        : (1 - confidence) * 100;
 
   placeholder.classList.add("hidden");
   resultSection.classList.remove("hidden");
@@ -119,6 +137,14 @@ function showResult(data) {
   resultSection.style.animation = "";
 }
 
+function useSample(name) {
+  const sample = SAMPLES[name];
+  if (!sample) return;
+  textInput.value = sample;
+  charCount.textContent = `${sample.length} chars`;
+  textInput.focus();
+}
+
 textInput.addEventListener("input", () => {
   charCount.textContent = `${textInput.value.length} chars`;
 });
@@ -129,5 +155,24 @@ textInput.addEventListener("keydown", (event) => {
   }
 });
 
+sampleButtons.forEach((button) => {
+  button.addEventListener("click", () => useSample(button.dataset.sample));
+});
+
 healthButton.addEventListener("click", checkHealth);
 predictButton.addEventListener("click", predict);
+apiUrlInput.addEventListener("change", () => {
+  const value = getApiUrl();
+  if (value) {
+    localStorage.setItem("aiTextDetectorApiUrl", value);
+  }
+});
+
+const savedApiUrl = localStorage.getItem("aiTextDetectorApiUrl");
+if (savedApiUrl) {
+  apiUrlInput.value = savedApiUrl;
+} else {
+  apiUrlInput.value = defaultApiUrl();
+}
+
+checkHealth();
